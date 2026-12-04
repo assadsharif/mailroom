@@ -35,6 +35,10 @@ class Subscriber:
     joined_on: date
     consent: str
 
+    @property
+    def full_name(self) -> str:
+        return f"{self.first_name} {self.last_name}"
+
 
 @dataclass(frozen=True)
 class RowProblem:

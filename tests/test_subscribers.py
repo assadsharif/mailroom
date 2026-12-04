@@ -1,10 +1,12 @@
+import csv
 from datetime import date
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from mailroom.errors import MailroomError
-from mailroom.subscribers import count_by_group, joined_since, meaning_problems, read_rows
+from mailroom.subscribers import Subscriber, count_by_group, joined_since, meaning_problems, read_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 SUBSCRIBERS = ROOT / "data" / "subscribers.csv"
@@ -72,3 +74,26 @@ def test_our_own_rules_reject_sara_and_tom():
     assert meaning_problems(by_name["Tom"], run)
     assert meaning_problems(by_name["Maria"], run) == []
     assert meaning_problems(by_name["Ines"], run) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "accepted"),
+    [
+        ("Maria", True),
+        ("Omar", False),
+        ("Lena", False),
+        ("Kofi", False),
+        ("Hana", False),
+        ("Sara", True),
+        ("Tom", True),
+        ("Ines", True),
+    ],
+)
+def test_the_model_decides_each_new_signup_row(name: str, accepted: bool) -> None:
+    with NEW_SIGNUPS.open(newline="", encoding="utf-8") as handle:
+        rows = {row["first_name"]: row for row in csv.DictReader(handle)}
+    if accepted:
+        assert Subscriber.model_validate(rows[name]).first_name == name
+    else:
+        with pytest.raises(ValidationError):
+            Subscriber.model_validate(rows[name])

@@ -77,6 +77,9 @@ Both stay in meaning_problems. Shape asks "does this look like an email / a date
 
 ## Step 13 · Errors as design
 Stop everything, or report and carry on: no file, wrong columns, bad date, Gmail address, two links:
+Stop everything: no file, wrong columns. The file itself is unusable — every row would fail for the same reason, so there is nothing useful to report row by row. One plain sentence, exit 2.
+Report and carry on: a bad date in one row, a Gmail address, an issue with two links. Each is one row's or one rule's problem, and the person fixing them wants the whole list in one pass. Print every problem with its row or name, then exit 1.
+The line between them: a problem that makes every row unreadable stops the run; a problem that is confined to a row or a rule is collected.
 
 ## Step 14 · JSON
 How the run date looks in the file:

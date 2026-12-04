@@ -65,6 +65,9 @@ What print(subscriber) shows:
 
 ## Step 11 · Schemas
 Which of the 8 sign-up rows will the model accept:
+Shape only — the meaning rules (must be @example.com, not a future date) are checked later, so a Gmail address or a future date can still pass shape.
+Accepted, 4: Maria, Sara, Tom, Ines.
+Rejected, 4: Omar (email is empty), Lena (consent is empty), Kofi ("Gift Buyers" is not one of the three names), Hana (the model cannot read 21/10/2026 as a date).
 
 ## Step 12 · What a schema lets through
 Which two rules can live inside the model:

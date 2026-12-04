@@ -50,6 +50,24 @@ def test_import_command_accepts_maria_and_ines(capsys):
     assert "rejected Tom Lee" in out
 
 
+def test_the_import_reports_two_good_rows_and_six_problems(capsys) -> None:
+    code = main(["import", str(ROOT / "data" / "new-signups.csv"), "--run-date", "2026-11-20"])
+    lines = capsys.readouterr().out.splitlines()
+    accepted = [line for line in lines if line.startswith("accepted ")]
+    problems = [line for line in lines if not line.startswith("accepted ")]
+    assert code == 1
+    assert len(accepted) == 2
+    assert len(problems) == 6
+
+
+def test_check_on_a_missing_file_is_one_plain_sentence(capsys) -> None:
+    code = main(["check", str(ROOT / "issues" / "missing.md")])
+    captured = capsys.readouterr()
+    assert code == 2
+    assert captured.err.startswith("Error: ")
+    assert captured.err.count("\n") == 1
+
+
 def test_dry_run_writes_the_plan_and_sends_nothing(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     code = main(["send", str(ISSUE), "--dry-run", "--run-date", "2026-12-07", "--file", str(SUBSCRIBERS)])

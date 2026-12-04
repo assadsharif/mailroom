@@ -4,6 +4,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from mailroom.errors import MailroomError
+
 ANY_LINK = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
 
 
@@ -29,6 +31,8 @@ class Issue:
 
     @classmethod
     def from_path(cls, path: Path) -> "Issue":
+        if not path.exists():
+            raise MailroomError(f"There is no file at {path}.")
         return cls.parse(path.read_text(encoding="utf-8"))
 
     @property

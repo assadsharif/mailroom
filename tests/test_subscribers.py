@@ -17,6 +17,11 @@ def test_there_are_24_subscribers():
     assert problems == []
 
 
+def test_full_name_is_the_first_and_last_name() -> None:
+    subscribers, _ = read_rows(SUBSCRIBERS)
+    assert subscribers[0].full_name == "Ayesha Khan"
+
+
 @pytest.mark.parametrize("group", ["tea-curious", "gift-buyers", "daily-drinkers"])
 def test_each_group_has_8_subscribers(group):
     subscribers, _ = read_rows(SUBSCRIBERS)

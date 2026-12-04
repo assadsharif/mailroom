@@ -71,6 +71,9 @@ Rejected, 4: Omar (email is empty), Lena (consent is empty), Kofi ("Gift Buyers"
 
 ## Step 12 · What a schema lets through
 Which two rules can live inside the model:
+The @example.com rule could live inside the model: it needs only the text of the email field, nothing from outside the row.
+The date rule cannot: it needs the run date, which is a fact about the run, not about the row. The same row is fine on one date and wrong on another, so the model would have to be given the date before it can judge — and a model that needs the run date stops being a shape check.
+Both stay in meaning_problems. Shape asks "does this look like an email / a date?", our rules ask "is this email ours / is this date allowed for this run?"
 
 ## Step 13 · Errors as design
 Stop everything, or report and carry on: no file, wrong columns, bad date, Gmail address, two links:

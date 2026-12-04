@@ -15,8 +15,8 @@ GROUPS: tuple[str, ...] = ("tea-curious", "gift-buyers", "daily-drinkers")
 REQUIRED_COLUMNS = {"first_name", "last_name", "email", "group", "joined_on", "consent"}
 
 
-class SignUp(BaseModel):
-    """The shape of one row. Data from outside is checked here before any code uses it."""
+class Subscriber(BaseModel):
+    """One row, checked at the edge. Outside data passes through here before any code uses it."""
 
     first_name: str = Field(min_length=1)
     last_name: str = Field(min_length=1)
@@ -24,16 +24,6 @@ class SignUp(BaseModel):
     group: Literal["tea-curious", "gift-buyers", "daily-drinkers"]
     joined_on: date
     consent: str = Field(min_length=1)
-
-
-@dataclass(frozen=True)
-class Subscriber:
-    first_name: str
-    last_name: str
-    email: str
-    group: str
-    joined_on: date
-    consent: str
 
     @property
     def full_name(self) -> str:
@@ -60,13 +50,13 @@ def read_rows(path: Path) -> tuple[list[Subscriber], list[RowProblem]]:
         problems: list[RowProblem] = []
         for row_number, row in enumerate(reader, start=2):
             try:
-                signup = SignUp.model_validate(row)
+                subscriber = Subscriber.model_validate(row)
             except ValidationError as error:
                 for detail in error.errors():
                     field = str(detail["loc"][0]) if detail["loc"] else "row"
                     problems.append(RowProblem(row_number, field, detail["msg"]))
                 continue
-            accepted.append(Subscriber(**signup.model_dump()))
+            accepted.append(subscriber)
     return accepted, problems
 
 
